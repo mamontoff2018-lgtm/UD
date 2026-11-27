@@ -1,0 +1,5 @@
+Google,google.com
+Wikipedia,wikipedia.org
+Yandex,yandex.ru
+GitHub,github.com
+OpenServer,ospanel.io

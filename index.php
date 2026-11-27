@@ -1,65 +1,38 @@
-<?php
-require_once 'config.php';
-$clients = $pdo->query("SELECT * FROM CLIENTS")->fetchAll();
-$tools = $pdo->query("SELECT * FROM TOOLS")->fetchAll();
-$orders = $pdo->query("SELECT * FROM ORDERS")->fetchAll();
-?>
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Лаб 6 УД</title>
+    <title>Чтение из текстовых файлов</title>
 </head>
 <body>
-    <h2>Клиенты</h2>
-    <a href="form_clients.php">Добавить клиента</a>
-    <table border="1">
-        <tr>
-            <th>C_NO</th><th>FIO</th><th>ADDR</th><th>CITY</th><th>PHONE</th>
-        </tr>
-        <?php foreach ($clients as $r): ?>
-            <tr>
-                <td><?=$r['C_NO']?></td>
-                <td><?=$r['FIO']?></td>
-                <td><?=$r['ADDR']?></td>
-                <td><?=$r['CITY']?></td>
-                <td><?=$r['PHONE']?></td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
-    <h2>Инструменты</h2>
-    <a href="form_tools.php">Добавить инструмент</a>
-    <table border="1">
-        <tr>
-            <th>T_NO</th><th>DSEC</th><th>PRICE</th><th>QTY</th>
-        </tr>
-        <?php foreach ($tools as $r): ?>
-            <tr>
-                <td><?=$r['T_NO']?></td>
-                <td><?=$r['DSEC']?></td>
-                <td><?=$r['PRICE']?></td>
-                <td><?=$r['QTY']?></td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
-    <h2>Заказы</h2>
-    <a href="form_orders.php">Добавить заказ</a> |
-    <a href="select.php">Выборка по условию</a>
-    <table border="1">
-        <tr>
-            <th>O_NO</th><th>DATE</th><th>C_NO</th>
-            <th>T_NO</th><th>QUANTITY</th><th>AMOUNT</th>
-        </tr>
-        <?php foreach ($orders as $r): ?>
-            <tr>
-                <td><?=$r['O_NO']?></td>
-                <td><?=$r['DATE']?></td>
-                <td><?=$r['C_NO']?></td>
-                <td><?=$r['T_NO']?></td>
-                <td><?=$r['QUANTITY']?></td>
-                <td><?=$r['AMOUNT']?></td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
+    <h2>Полезные ссылки</h2>
+    <ul>
+    <?php
+    // Открываем файл для чтения
+    $f = fopen("unitednations.txt", "r");
+    // Проверяем, удалось ли открыть файл
+    if ($f) {
+        // Читаем построчно до конца файла (feof = end of file)
+        while (!feof($f)) {
+            // Читаем текущую строку
+            $line = fgets($f);       
+            // Пропускаем пустые строки, если они есть
+            if (trim($line) == '') continue;         
+            // Разбиваем строку на массив по запятой
+            // $arrM[0] — название, $arrM[1] — домен
+            $arrM = explode(",", trim($line));          
+            // Проверяем, что в строке точно два элемента
+            if (count($arrM) >= 2) {
+                // Выводим ссылку, используя данные из массива
+                echo "<li><a href='http://" . htmlspecialchars($arrM[1]) . "'>" . htmlspecialchars($arrM[0]) . "</a></li>";
+            }
+        }     
+        // закрываем файл
+        fclose($f);
+    } else {
+        echo "<p style='color:red;'>Не удалось открыть файл!</p>";
+    }
+    ?>
+    </ul>
 </body>
 </html>
